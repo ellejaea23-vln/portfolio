@@ -94,7 +94,7 @@
   }
   .card:hover { box-shadow: 0 18px 40px -22px rgba(28, 35, 33, .35); transform: translateY(-3px); }
   .thumb { aspect-ratio: 16 / 9; background: #eef1ef; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; position: relative; z-index: 1; }
   .thumb .placeholder {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 6px; color: var(--muted); font-size: 13px; text-align: center; padding: 16px;
@@ -115,7 +115,7 @@
 
   /* About */
   #about { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+  .about-grid { display: grid; grid-template-columns: 1fr; max-width: 760px; }
   .about-text p { margin-bottom: 16px; font-size: 17px; }
   .facts { display: grid; gap: 14px; }
   .fact { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--bg); }
@@ -144,7 +144,7 @@
     aspect-ratio: 4 / 3; background: var(--accent-soft); border-bottom: 1px solid var(--line);
     position: relative; overflow: hidden; cursor: zoom-in; border: none; width: 100%; padding: 0;
   }
-  .cert-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .cert-thumb img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
   .cert-thumb .placeholder {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 4px; color: var(--accent); font-size: 13px; text-align: center; padding: 16px;
@@ -213,9 +213,9 @@
     <a href="#top" class="logo">Bjea<span>.</span></a>
     <ul>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#tools">Tools</a></li>
-      <li><a href="#certificates">Certificates</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -227,16 +227,15 @@
     <div>
       <span class="eyebrow">Aspiring Data Analyst</span>
       <h1>Bjea Marelle Dantic</h1>
-      <p class="lead">BS Information Technology student at FEU Institute of Technology. I turn raw data into clear dashboards and build the systems that collect it.</p>
+      <p class="lead">BS Information Technology student at FEU Institute of Technology. I transform raw data into meaningful insights through interactive dashboards, data visualization, and clear, actionable reporting.</p>
       <div class="cta">
-        <a href="#projects" class="btn btn-primary">View projects →</a>
-        <a href="resume.pdf" class="btn btn-ghost">Download résumé</a>
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="BJEA%20MARELLE%20DANTIC%20RESUME.pdf" class="btn btn-ghost" target="_blank" rel="noopener">View résumé</a>
       </div>
     </div>
     <div class="portrait">
-      <!-- Replace profile.jpg with your photo (same folder as this file) -->
-      <img src="profile.jpg" alt="Portrait of Bjea Marelle Dantic" onerror="this.style.display='none'">
-      <div class="initials" aria-hidden="true">BD</div>
+      <img src="DanticBjea.png" alt="Portrait of Bjea Marelle Dantic" onerror="this.style.display='none'">
+      <div class="initials" aria-hidden="true"></div>
     </div>
   </div>
 </header>
@@ -247,7 +246,6 @@
     <div class="section-head">
       <div class="num">01</div>
       <h2>Projects</h2>
-      <p>From a full-stack capstone system to analytics dashboards built on real-world style datasets.</p>
     </div>
 
     <div class="projects">
@@ -256,24 +254,24 @@
       <article class="card">
         <div class="thumb">
           <!-- Replace with a screenshot: images/primazentra.png -->
-          <img src="images/primazentra.png" alt="PrimaZentra system screenshot" onerror="this.style.display='none'">
+          <img src="primazentra%20interface.png" alt="PrimaZentra system screenshot" onerror="this.style.display='none'">
           <div class="placeholder"><strong>PrimaZentra</strong>Add images/primazentra.png</div>
         </div>
         <div class="card-body">
           <div class="tag">Capstone · Project Manager</div>
           <h3>PrimaZentra: Construction Resource Management System</h3>
-          <p>A web and mobile platform for a construction engineering consultancy that predicts project delays and ranks the best site for resource transfers.</p>
+          <p>A web and mobile platform developed for a construction engineering consultancy that streamlines tool management, predicts project delays using machine learning, and identifies the most efficient sites for resource transfers.</p>
           <ul class="highlights">
-            <li>Four Random Forest models served through a FastAPI service, with SHAP explainability</li>
+            <li>Four Random Forest models served through a FastAPI service.</li>
             <li>Weighted Sum MCDA model ranks site-to-site resource transfers on five criteria</li>
             <li>100% functional success across 37 modules; quality scores of 3.71 (web) and 3.69 (mobile) under ISO/IEC 25010</li>
           </ul>
           <div class="chips">
-            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">scikit-learn</span>
-            <span class="chip">CodeIgniter 4</span><span class="chip">Flutter</span><span class="chip">Firebase</span>
+            <span class="chip">Python</span><span class="chip">FastAPI</span>
+          <span class="chip">Firebase</span>
           </div>
           <div class="card-links">
-            <a href="#" target="_blank" rel="noopener">Case study →</a>
+            <a href="https://drive.google.com/file/d/1nQgXEWoBaEiGPuL9_H42qpT9EQpWF0Vw/view?usp=drive_link" target="_blank" rel="noopener">View Demo →</a>
           </div>
         </div>
       </article>
@@ -282,7 +280,7 @@
       <article class="card">
         <div class="thumb">
           <!-- Replace with your dashboard screenshot: images/healthcare-overview.png -->
-          <img src="images/healthcare-overview.png" alt="Healthcare Equipment Inventory Dashboard overview page" onerror="this.style.display='none'">
+          <img src="dash%20overview.png" alt="Healthcare Equipment Inventory Dashboard overview page" onerror="this.style.display='none'">
           <div class="placeholder"><strong>Healthcare Inventory Dashboard</strong>Add images/healthcare-overview.png</div>
         </div>
         <div class="card-body">
@@ -298,7 +296,7 @@
             <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Data Modeling</span>
           </div>
           <div class="card-links">
-            <a href="https://github.com/YOUR-USERNAME/Healthcare-Inventory-Dashboard" target="_blank" rel="noopener">GitHub →</a>
+           
             <a href="healthcare-dashboard.pdf" target="_blank" rel="noopener">View PDF →</a>
           </div>
         </div>
@@ -308,24 +306,29 @@
   </div>
 </section>
 
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">02</div>
+      <h2>Certificates</h2>
+    </div>
+    <div class="certs" id="cert-grid"></div>
+  </div>
+</section>
+
 <!-- ABOUT ME -->
 <section id="about">
   <div class="wrap">
     <div class="section-head">
-      <div class="num">02</div>
+      <div class="num">03</div>
       <h2>About me</h2>
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>I'm a 4th-year BS Information Technology student at FEU Institute of Technology, specializing in Web and Mobile Application Development. I've built full systems end to end, and I'm now focused on the analytics side: finding what the data actually says and presenting it so people can act on it.</p>
-        <p>As Project Manager of our capstone, PrimaZentra, I led a team delivering a web app, a mobile app and a machine-learning service for a real client. That work taught me to check data before trusting it, to document decisions, and to explain technical results to non-technical stakeholders.</p>
-        <p>I'm looking for a data analyst internship where I can work with real business data and keep sharpening my SQL, Power BI and Python skills.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><div class="label">Education</div><div class="value">BS Information Technology, FEU Institute of Technology</div></div>
-        <div class="fact"><div class="label">Certifications</div><div class="value">PMI · CCST</div></div>
-        <div class="fact"><div class="label">Honors</div><div class="value">Principal's Lister · Best in Quantitative Research</div></div>
-        <div class="fact"><div class="label">Location</div><div class="value">Philippines</div></div>
+        <p>I'm a 4th-year BS Information Technology student at FEU Institute of Technology, specializing in Web and Mobile Application Development. With experience building systems and working on collaborative projects, I've developed a strong interest in data analytics. I enjoy transforming raw data into actionable insights and presenting them through intuitive dashboards and visualizations that drive smarter decisions.</p>
+        <p>As Project Manager for our capstone project, PrimaZentra, I led a team in delivering a machine learning-powered solution for a real client. This experience taught me to critically evaluate data before drawing conclusions, document decisions clearly, and communicate technical insights in a way that empowers non-technical stakeholders to make informed decisions.</p>
+        <p>I'm looking for a data analyst internship where I can work with real business data and keep sharpening my SQL, Power BI and Excel skills.</p>
       </div>
     </div>
   </div>
@@ -335,41 +338,24 @@
 <section id="tools">
   <div class="wrap">
     <div class="section-head">
-      <div class="num">03</div>
+      <div class="num">04</div>
       <h2>Tools</h2>
     </div>
     <div class="tools">
       <div class="tool-group">
         <h3>Data &amp; Analytics</h3>
         <div class="tool-list">
-          <span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span><span>SQL</span><span>Python</span><span>pandas</span><span>scikit-learn</span>
+          <span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span><span>SQL</span>
         </div>
       </div>
       <div class="tool-group">
-        <h3>Development</h3>
-        <div class="tool-list">
-          <span>FastAPI</span><span>PHP / CodeIgniter 4</span><span>Flutter</span><span>Firebase</span><span>HTML / CSS</span><span>Git &amp; GitHub</span>
-        </div>
-      </div>
-      <div class="tool-group">
+        
         <h3>Project &amp; Workflow</h3>
         <div class="tool-list">
-          <span>Project Management</span><span>Requirements Analysis</span><span>ISO/IEC 25010 Evaluation</span><span>Technical Documentation</span>
+          <span>Project Management</span><span>Requirements Analysis</span><span>Technical Documentation</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CERTIFICATES -->
-<section id="certificates">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="num">04</div>
-      <h2>Certificates</h2>
-      <p>Click a card to view the certificate.</p>
-    </div>
-    <div class="certs" id="cert-grid"></div>
   </div>
 </section>
 
@@ -395,9 +381,9 @@
         <p>Open to data analyst internship opportunities.</p>
       </div>
       <div class="cta">
-        <a href="mailto:your.email@example.com" class="btn btn-primary">Email me</a>
-        <a href="https://www.linkedin.com/in/your-profile" class="btn btn-ghost" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#4a5552">LinkedIn</a>
-        <a href="https://github.com/YOUR-USERNAME" class="btn btn-ghost" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#4a5552">GitHub</a>
+        <a href="mailto:your.danticbjeamarelle@gmail.com" class="btn btn-primary">Email me</a>
+  <!--      <a href="https://www.linkedin.com/in/your-profile" class="btn btn-ghost" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#4a5552">LinkedIn</a> -->
+        <a href="https://www.credly.com/users/bjea-marelle-dantic" class="btn btn-ghost" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#4a5552">Credly</a>
       </div>
     </div>
     <p class="copyright">© 2026 Bjea Marelle Dantic</p>
@@ -414,12 +400,12 @@
      - link:   optional verification URL (Credly, etc.); use "" for none
      ============================================================ */
   const certificates = [
-    { title: "PMI Certificate (exact title)",   issuer: "Project Management Institute", date: "Month 2026", image: "certificates/cert-1.jpg", link: "" },
-    { title: "Cisco Certified Support Technician (CCST)", issuer: "Cisco",       date: "Month 2026", image: "certificates/cert-2.jpg", link: "" },
-    { title: "Certificate 3 title",             issuer: "Issuer",                     date: "Month 2026", image: "certificates/cert-3.jpg", link: "" },
-    { title: "Certificate 4 title",             issuer: "Issuer",                     date: "Month 2026", image: "certificates/cert-4.jpg", link: "" },
-    { title: "Certificate 5 title",             issuer: "Issuer",                     date: "Month 2026", image: "certificates/cert-5.jpg", link: "" },
-    { title: "Certificate 6 title",             issuer: "Issuer",                     date: "Month 2026", image: "certificates/cert-6.jpg", link: "" }
+    { title: "PMI Certificate (exact title)",   issuer: "Project Management Institute", date: "March 2026", image: "certificates/PMI.png", link: "" },
+    { title: "IT Specialist – Data Analytics",  issuer: "Certiport",                  date: "November 2026", image: "certificates/ITS%20DA.png", link: "" },
+    { title: "Cisco Certified Support Technician (CCST)", issuer: "Cisco",       date: "February 2026", image: "certificates/CSST.png", link: "" },
+    { title: "CCNA: Enterprise Networking, Security, and Automation", issuer: "Cisco Networking Academy", date: "December 2025", image: "certificates/CNNA%20ENSA.png", link: "" },
+    { title: "DevNet Associate",                issuer: "Cisco Networking Academy",   date: "April 2026", image: "certificates/DevNet%20Associate.png", link: "" },
+    { title: "Linux Essentials",                issuer: "Issuer",                     date: "November 2025", image: "certificates/Linux%20Essentials.png", link: "" }
   ];
 
   const grid = document.getElementById("cert-grid");
